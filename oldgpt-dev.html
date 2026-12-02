@@ -121,8 +121,8 @@
       display: flex;
       flex-direction: column;
       padding: 8px;
-      padding-top: calc(28px + var(--safe-top));
-      padding-bottom: calc(6px + var(--safe-bottom));
+      padding-top: calc(14px + var(--safe-top));
+      padding-bottom: calc(8px + var(--safe-bottom));
       padding-left: calc(8px + var(--safe-left));
       flex-shrink: 0;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -134,7 +134,7 @@
     .sidebar-close-btn {
       display: none;
       position: fixed;
-      top: calc(30px + var(--safe-top));
+      top: calc(12px + var(--safe-top));
       right: calc(12px + var(--safe-right));
       width: 36px;
       height: 36px;
@@ -304,13 +304,13 @@
       padding-right: var(--safe-right);
     }
 
-    /* Mobile Top Header Bar (2022 Sticky Bar, moved further down below Dynamic Island) */
+    /* Mobile Top Header Bar (2022 Sticky Bar) */
     .mobile-header {
       display: none;
       align-items: center;
       justify-content: space-between;
-      min-height: calc(64px + var(--safe-top));
-      padding: calc(20px + var(--safe-top)) calc(10px + var(--safe-right)) 4px calc(10px + var(--safe-left));
+      min-height: calc(46px + var(--safe-top));
+      padding: calc(6px + var(--safe-top)) calc(10px + var(--safe-right)) 2px calc(10px + var(--safe-left));
       border-bottom: 1px solid var(--border-msg);
       background-color: var(--bg-main);
       flex-shrink: 0;
@@ -349,7 +349,7 @@
       flex: 1;
       overflow-y: auto;
       overscroll-behavior: none;
-      padding-bottom: calc(155px + var(--safe-bottom));
+      padding-bottom: calc(165px + var(--safe-bottom));
     }
 
     /* 2022 Empty State Grid */
@@ -745,7 +745,7 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* Bottom Dock: Regenerate sits above, solid main background covers below it down to bottom */
+    /* Bottom Dock */
     .input-area {
       position: absolute;
       bottom: 0;
@@ -915,8 +915,11 @@
       .message-row.user .message-actions {
         opacity: 1;
       }
+      .input-area {
+        bottom: calc(10px + var(--safe-bottom));
+      }
       .input-dock-solid {
-        padding: 0.25rem 12px calc(4px + var(--safe-bottom));
+        padding: 0.25rem 12px 6px;
         border-top: 1px solid var(--border-msg);
       }
       .input-box {
@@ -928,7 +931,7 @@
         line-height: 1.25;
       }
       .chat-container {
-        padding-bottom: calc(122px + var(--safe-bottom));
+        padding-bottom: calc(130px + var(--safe-bottom));
       }
     }
   </style>
@@ -1382,22 +1385,7 @@
       renamingChatId = id;
       renderClearChatsButton();
       renderHistory();
-      const input = document.getElementById(`rename-input-${id}`);
-      if (input) {
-        input.focus();
-        input.select();
-      }
-    }
-
-    function cancelRenameChat(e) {
-      if (e) e.stopPropagation();
-      renamingChatId = null;
-      renderHistory();
-    }
-
-    function saveRenameChat(e, id) {
-      if (e) e.stopPropagation();
-      const input = document.getElementById(`rename-input-${id}`);
+      const input = document.getElementById(`rename-input-${id}`); if (input) { input.focus(); input.select(); } }  function cancelRenameChat(e) { if (e) e.stopPropagation(); renamingChatId = null; renderHistory(); }  function saveRenameChat(e, id) { if (e) e.stopPropagation(); const input = document.getElementById(`rename-input-${id}`);
       const chat = conversations.find(c => c.id === id);
       const newTitle = input?.value.trim();
       if (chat && newTitle) {
