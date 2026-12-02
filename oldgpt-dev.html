@@ -916,10 +916,10 @@
         opacity: 1;
       }
       .input-area {
-        bottom: calc(46px + var(--safe-bottom));
+        bottom: 0;
       }
       .input-dock-solid {
-        padding: 0.25rem 12px 6px;
+        padding: 0.25rem 12px calc(2px + var(--safe-bottom));
         border-top: 1px solid var(--border-msg);
       }
       .input-box {
@@ -927,11 +927,11 @@
       }
       .disclaimer {
         font-size: 11px;
-        margin-top: 4px;
+        margin-top: 3px;
         line-height: 1.25;
       }
       .chat-container {
-        padding-bottom: calc(165px + var(--safe-bottom));
+        padding-bottom: calc(125px + var(--safe-bottom));
       }
     }
   </style>
