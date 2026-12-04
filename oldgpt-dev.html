@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#343541" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ChatGPT" />
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/jsdg1242/test/main/oldGPT.png" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/jsdg1242/test/main/oldGPT.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/jsdg1242/test/main/oldGPT.png" />
   <title>ChatGPT</title>
   <style>
     :root {
@@ -39,9 +37,7 @@
       --shadow-input: 0 0 15px rgba(0, 0, 0, 0.15);
       --openai-green: #10a37f;
       --safe-top: env(safe-area-inset-top, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --safe-left: env(safe-area-inset-left, 0px);
     }
 
     body.light-mode {
@@ -76,14 +72,12 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
     }
 
     html, body {
       width: 100%;
+      height: 100vh;
       height: 100dvh;
-      min-height: -webkit-fill-available;
       overflow: hidden;
       position: fixed;
       inset: 0;
@@ -97,12 +91,13 @@
       display: flex;
     }
 
-    /* Mobile Drawer Backdrop (no blur) */
+    /* Mobile Drawer Backdrop */
     .sidebar-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(52, 53, 65, 0.78);
+      backdrop-filter: blur(2px);
       z-index: 40;
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -121,9 +116,7 @@
       display: flex;
       flex-direction: column;
       padding: 8px;
-      padding-top: calc(18px + var(--safe-top));
-      padding-bottom: calc(8px + var(--safe-bottom));
-      padding-left: calc(8px + var(--safe-left));
+      padding-bottom: max(8px, var(--safe-bottom));
       flex-shrink: 0;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 50;
@@ -134,13 +127,13 @@
     .sidebar-close-btn {
       display: none;
       position: fixed;
-      top: calc(16px + var(--safe-top));
-      right: calc(12px + var(--safe-right));
+      top: calc(var(--safe-top) + 1rem);
+      right: 12px;
       width: 36px;
       height: 36px;
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 4px;
-      background: rgba(32, 33, 35, 0.95);
+      background: rgba(32, 33, 35, 0.9);
       color: #fff;
       align-items: center;
       justify-content: center;
@@ -300,21 +293,19 @@
       position: relative;
       height: 100%;
       min-width: 0;
-      padding-left: var(--safe-left);
-      padding-right: var(--safe-right);
+      background-color: var(--bg-main);
     }
 
-    /* Mobile Top Header Bar (2022 Sticky Bar) */
+    /* Mobile Top Header Bar (2022 Sticky Bar + Notch/Dynamic Island Safe Area) */
     .mobile-header {
       display: none;
       align-items: center;
       justify-content: space-between;
-      min-height: calc(50px + var(--safe-top));
-      padding: calc(10px + var(--safe-top)) calc(10px + var(--safe-right)) 2px calc(10px + var(--safe-left));
+      height: calc(44px + var(--safe-top) + 1rem);
+      padding: calc(var(--safe-top) + 1rem) 10px 0;
       border-bottom: 1px solid var(--border-msg);
       background-color: var(--bg-main);
       flex-shrink: 0;
-      z-index: 20;
     }
 
     .mobile-header button {
@@ -349,7 +340,7 @@
       flex: 1;
       overflow-y: auto;
       overscroll-behavior: none;
-      padding-bottom: calc(165px + var(--safe-bottom));
+      padding-bottom: calc(185px + var(--safe-bottom));
     }
 
     /* 2022 Empty State Grid */
@@ -745,17 +736,16 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* Bottom Dock */
+    /* Bottom Dock: Regenerate sits above, solid main background covers below it down to bottom */
     .input-area {
       position: absolute;
       bottom: 0;
-      left: var(--safe-left);
-      right: var(--safe-right);
+      left: 0;
+      right: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       pointer-events: none;
-      z-index: 25;
     }
 
     .control-btn {
@@ -780,7 +770,7 @@
     .input-dock-solid {
       width: 100%;
       background-color: var(--bg-main);
-      padding: 0.35rem 16px calc(18px + var(--safe-bottom));
+      padding: 0.3rem 16px calc(20px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -816,9 +806,7 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 6px 8px;
-      min-width: 34px;
-      min-height: 34px;
+      padding: 4px 6px;
       border-radius: 4px;
       cursor: pointer;
       display: flex;
@@ -866,7 +854,7 @@
       background: rgba(142, 142, 160, 0.55);
     }
 
-    /* Mobile Support */
+    /* Mobile & Add-to-Home-Screen Safe-Area Support */
     @media (max-width: 768px) {
       .sidebar {
         position: fixed;
@@ -875,6 +863,8 @@
         left: 0;
         width: 270px;
         max-width: 82vw;
+        padding-top: calc(var(--safe-top) + 1rem);
+        padding-bottom: calc(var(--safe-bottom) + 0.5rem);
         transform: translateX(-100%);
         box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45);
       }
@@ -889,14 +879,14 @@
       }
       .columns {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 20px;
       }
       .empty-state {
-        padding: 14px 16px 18px;
+        padding: 24px 16px 32px;
       }
       .empty-state h1 {
-        font-size: 26px;
-        margin-bottom: 18px;
+        font-size: 28px;
+        margin-bottom: 24px;
       }
       .message-row {
         padding: 18px 14px;
@@ -915,23 +905,19 @@
       .message-row.user .message-actions {
         opacity: 1;
       }
-      .input-area {
-        bottom: 0;
-      }
       .input-dock-solid {
-        padding: 0.25rem 12px calc(2px + var(--safe-bottom));
+        padding: 0.35rem 12px calc(var(--safe-bottom) + 0.5rem);
         border-top: 1px solid var(--border-msg);
       }
       .input-box {
-        padding: 7px 10px 7px 12px;
+        padding: 8px 10px 8px 12px;
       }
       .disclaimer {
         font-size: 11px;
-        margin-top: 3px;
-        line-height: 1.25;
+        margin-top: 6px;
       }
       .chat-container {
-        padding-bottom: calc(125px + var(--safe-bottom));
+        padding-bottom: calc(155px + var(--safe-bottom));
       }
     }
   </style>
@@ -1117,8 +1103,7 @@
   <script>
     const API_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
     const API_MODEL = 'openai/gpt-oss-20b';
-    const API_KEY = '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';
-    const FAVICON_URL = 'https://raw.githubusercontent.com/jsdg1242/test/main/oldGPT.png';
+    const API_KEY = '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';
 
     const OPENAI_SVG = `
       <svg width="20" height="20" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1187,34 +1172,6 @@
     let confirmingDeleteId = null;
     let renamingChatId = null;
     let confirmingClearAll = false;
-
-    function syncIosHomeScreenIcon() {
-      const linkEl = document.getElementById('appleTouchIcon');
-      if (!linkEl) return;
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 180;
-          canvas.height = 180;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#343541';
-          ctx.fillRect(0, 0, 180, 180);
-          const scale = Math.min(180 / img.width, 180 / img.height);
-          const w = img.width * scale;
-          const h = img.height * scale;
-          ctx.drawImage(img, (180 - w) / 2, (180 - h) / 2, w, h);
-          linkEl.href = canvas.toDataURL('image/png');
-        } catch (_) {
-          linkEl.href = FAVICON_URL;
-        }
-      };
-      img.onerror = () => {
-        linkEl.href = FAVICON_URL;
-      };
-      img.src = FAVICON_URL;
-    }
 
     function applyThemeMode() {
       document.body.classList.toggle('light-mode', isLightMode);
@@ -1927,7 +1884,6 @@
       }
     }
 
-    syncIosHomeScreenIcon();
     applyThemeMode();
     renderHistory();
     renderClearChatsButton();
